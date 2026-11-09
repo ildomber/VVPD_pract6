@@ -4,6 +4,11 @@ def make_arr_of_squares(raw_matrix: list):
     print(np.power(raw_matrix, 2))
 
 
+def find_diagonal_int_sum(raw_matrix: list):
+    array = np.diag(raw_matrix)
+    print(sum(i for i in array if i.is_integer()))
+
+
 def find_row_with_max_sum(raw_matrix: list):
     np_array = np.array(raw_matrix)
     rows_sum = np_array.sum(axis=1)
@@ -59,6 +64,9 @@ while True:
                 break
 
         if action == 1:
+            make_arr_of_squares(raw_matrix)
+
+        if action == 3:
             make_arr_of_squares(raw_matrix)
 
         if action == 2:
