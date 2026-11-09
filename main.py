@@ -3,7 +3,15 @@ import numpy as np
 def make_arr_of_squares(raw_matrix: list):
     print(np.power(raw_matrix, 2))
 
-def inputs(flag):
+
+def find_row_with_max_sum(raw_matrix: list):
+    np_array = np.array(raw_matrix)
+    rows_sum = np_array.sum(axis=1)
+    max_row_index = rows_sum.argmax()
+    print(np_array[max_row_index])
+
+
+def inputs():
     rows_quantity = int(input("Введите количество строк в вашем массиве: "))
     columns_quantity = int(input("Введите количество столбцов в вашем массиве: "))
     data = str(input("По порядку слева направо для каждой строки"
@@ -52,6 +60,9 @@ while True:
 
         if action == 1:
             make_arr_of_squares(raw_matrix)
+
+        if action == 2:
+            find_row_with_max_sum(raw_matrix)
 
         if action == 6:
             break
