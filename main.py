@@ -3,6 +3,12 @@ import numpy as np
 def make_arr_of_squares(raw_matrix: list):
     print(np.power(raw_matrix, 2))
 
+
+def find_diagonal_int_sum(raw_matrix: list):
+    array = np.diag(raw_matrix)
+    print(sum(i for i in array if i.is_integer()))
+
+
 def inputs(flag):
     rows_quantity = int(input("Введите количество строк в вашем массиве: "))
     columns_quantity = int(input("Введите количество столбцов в вашем массиве: "))
@@ -52,6 +58,9 @@ while True:
 
         if action == 1:
             make_arr_of_squares(raw_matrix)
+
+        if action == 3:
+            find_diagonal_int_sum(raw_matrix)
 
         if action == 6:
             break
