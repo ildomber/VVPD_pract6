@@ -16,6 +16,13 @@ def find_row_with_max_sum(raw_matrix: list):
     print(np_array[max_row_index])
 
 
+def find_indexes_of_max_element(raw_matrix: list):
+    np_array = np.array(raw_matrix)
+    max_element = np_array.argmax()
+    row, column = np.unravel_index(max_element, np_array.shape)
+    print(row, column)
+
+
 def inputs():
     rows_quantity = int(input("Введите количество строк в вашем массиве: "))
     columns_quantity = int(input("Введите количество столбцов в вашем массиве: "))
@@ -66,11 +73,14 @@ while True:
         if action == 1:
             make_arr_of_squares(raw_matrix)
 
+        if action == 2:
+            find_row_with_max_sum(raw_matrix)
+
         if action == 3:
             make_arr_of_squares(raw_matrix)
 
-        if action == 2:
-            find_row_with_max_sum(raw_matrix)
+        if action == 4:
+            find_indexes_of_max_element(raw_matrix)
 
         if action == 6:
             break
