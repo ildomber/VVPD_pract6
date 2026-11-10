@@ -45,33 +45,6 @@ def find_sum_of_positive_elements_in_rows_without_zeroes(raw_matx: list):
     positive_sums = np.where(filtered_rows > 0, filtered_rows, 0).sum(axis=1)
     print(positive_sums)
 
-def range_input():
-    """Задаёт диапазон"""
-    while True:
-
-        start = input("Введите наименьшее возможное "
-                      "значение в диапазоне: ")
-        try:
-            start = int(start)
-        except ValueError:
-            print("ОШИБКА: Введите число")
-            continue
-
-        end = input("Введите наибольшее возможное "
-                    "значение в диапазоне: ")
-        try:
-            end = int(end)
-        except ValueError:
-            print("ОШИБКА: Введите число")
-            continue
-        if end < start:
-            print("ОШИБКА: Задан неверный диапазон")
-            continue
-        break
-
-    return start, end
-
-
 def matrix_size_input():
     """ Вычисляет количество строк и
     столбцов двумерного массива"""
@@ -146,8 +119,7 @@ def inputs():
             return make_matrix(rows_quantity, columns_quantity, datas)
 
         if filling_method == 1:
-            start, end = range_input()
-            datas = [randint(start, end)
+            datas = [randint(0, 100)
                      for _ in range(rows_quantity * columns_quantity)]
             random_matrix = make_matrix(rows_quantity, columns_quantity, datas)
             print("Ваша автоматически сгенерированная"
