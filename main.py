@@ -56,6 +56,7 @@ while True:
     while True:
 
         print("ВЫБЕРИТЕ ДЕЙСТВИЕ:"
+              "\n0. Просмотреть массив;"
               "\n1. Возвести все элементы матрицы в квадрат;"
               "\n2. Найти строку с наибольшей суммой элементов;"
               "\n3. Найти сумму всех элементов двумерного массива"
@@ -68,15 +69,19 @@ while True:
               "\n6. Назад")
 
         while True:
+
             action = input()
             try:
                 action = int(action)
-                if action not in (1, 2, 3, 4, 5, 6):
+                if action not in (0, 1, 2, 3, 4, 5, 6):
                     raise ValueError
             except ValueError:
-                print("Введите число от 1 до 6")
+                print("Введите число от 0 до 6")
             else:
                 break
+
+        if action == 0:
+            print(np.array(raw_matrix))
 
         if action == 1:
             make_arr_of_squares(raw_matrix)
