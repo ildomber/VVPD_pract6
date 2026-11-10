@@ -16,6 +16,14 @@ def find_row_with_max_sum(raw_matrix: list):
     print(np_array[max_row_index])
 
 
+def find_sum_of_positive_elements_in_rows_without_zeroes(raw_matrix: list):
+    np_array = np.array(raw_matrix)
+    no_zeros = ~(np_array == 0).any(axis=1)
+    filtered_rows = np_array[no_zeros]
+    positive_sums = np.where(filtered_rows > 0, filtered_rows, 0).sum(axis=1)
+    print(positive_sums)
+
+
 def inputs():
     rows_quantity = int(input("Введите количество строк в вашем массиве: "))
     columns_quantity = int(input("Введите количество столбцов в вашем массиве: "))
@@ -71,6 +79,9 @@ while True:
 
         if action == 2:
             find_row_with_max_sum(raw_matrix)
+
+        if action == 5:
+            find_sum_of_positive_elements_in_rows_without_zeroes(raw_matrix)
 
         if action == 6:
             break
