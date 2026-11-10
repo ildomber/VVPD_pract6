@@ -2,6 +2,8 @@
 from random import randint
 import numpy as np
 
+PROGRAM = True
+
 def make_arr_of_squares(raw_matx: list):
     """В двумерном массиве заменяет все элементы их квадратами"""
     print(np.power(raw_matx, 2))
@@ -70,22 +72,13 @@ def range_input():
     return start, end
 
 
-def make_matrix(rows_q, columns_q, data):
-    """Создаёт двумерный массив numpy"""
-    data_index = 0
-    matrix = [[0 for _ in range(columns_q)] for _ in range(rows_q)]
-    for i in range(rows_q):
-        for j in range(columns_q):
-            matrix[i][j] = float(data[data_index])
-            data_index += 1
-    return matrix
-
-
-def inputs():
-    """Строит матрицу"""
+def matrix_size_input():
+    """ Вычисляет количество строк и
+    столбцов двумерного массива"""
     while True:
 
-        rows_quantity = input("Введите количество строк в вашем массиве: ")
+        rows_quantity = input("Введите количество "
+                              "строк в вашем массиве: ")
         try:
             rows_quantity = int(rows_quantity)
             break
@@ -102,39 +95,70 @@ def inputs():
         except ValueError:
             print("ОШИБКА: Введите число")
 
-    while True:
-        print("------------------------------------------------------"
-              "\nВЫБЕРИТЕ СПОСОБ ЗАПОЛНЕНИЯ МАССИВА:"
-              "\n0. Вручную"
-              "\n1. Автоматически\n"
-              "------------------------------------------------------")
-        filling_method = input()
-        try:
-            filling_method = int(filling_method)
-            if filling_method not in (0, 1):
-                raise ValueError
-            break
-        except ValueError:
-            print("ОШИБКА: Введите число от 0 до 1")
-
-    if filling_method == 0:
-        datas = str(input("По порядку слева направо для каждой строки"
-                         f" введите {rows_quantity * columns_quantity}"
-                          " вещественных\n"
-                         f"чисел (числа) для массива через "
-                         "пробел. Для ввода дробей используйте точку.\n"
-                         "Пример ввода: 1 2 3 0.1 0.2 0.3\nВвод: ")).split(" ")
-        return make_matrix(rows_quantity, columns_quantity, datas)
+    return rows_quantity, columns_quantity
 
 
-    start, end = range_input()
+def make_matrix(rows_q, columns_q, data):
+    """Создаёт двумерный массив numpy"""
+    data_index = 0
+    matrix = [[0 for _ in range(columns_q)] for _ in range(rows_q)]
+    for i in range(rows_q):
+        for j in range(columns_q):
+            matrix[i][j] = float(data[data_index])
+            data_index += 1
+    return matrix
 
-    datas = [randint(start, end)
-             for _ in range(rows_quantity * columns_quantity)]
-    random_matrix = make_matrix(rows_quantity, columns_quantity, datas)
-    print("Ваша автоматически сгенерированная"
-          f" матрица:\n{np.array(random_matrix)}")
-    return random_matrix
+
+def inputs():
+    """Строит матрицу"""
+    global PROGRAM
+    while PROGRAM:
+
+        rows_quantity, columns_quantity = matrix_size_input()
+
+        while PROGRAM:
+
+            print("------------------------------------------------------"
+                  "\nВЫБЕРИТЕ СПОСОБ ЗАПОЛНЕНИЯ МАССИВА:"
+                  "\n0. Вручную"
+                  "\n1. Автоматически"
+                  "\n2. Назад"
+                  "\n3. Завершить программу\n"
+                  "------------------------------------------------------")
+            filling_method = input()
+
+            try:
+                filling_method = int(filling_method)
+                if filling_method not in (0, 1, 2, 3):
+                    raise ValueError
+                break
+            except ValueError:
+                print("ОШИБКА: Введите число от 0 до 3")
+
+        if filling_method == 0:
+            datas = str(input("По порядку слева направо для каждой строки"
+                             f" введите {rows_quantity * columns_quantity}"
+                             " вещественных\n"
+                             f"чисел (числа) для массива через "
+                             "пробел. Для ввода дробей используйте точку.\n"
+                             "Пример ввода: 1 2 3 0.1 "
+                             "0.2 0.3\nВвод: ")).split(" ")
+            return make_matrix(rows_quantity, columns_quantity, datas)
+
+        if filling_method == 1:
+            start, end = range_input()
+            datas = [randint(start, end)
+                     for _ in range(rows_quantity * columns_quantity)]
+            random_matrix = make_matrix(rows_quantity, columns_quantity, datas)
+            print("Ваша автоматически сгенерированная"
+                  f" матрица:\n{np.array(random_matrix)}")
+            return random_matrix
+
+        if filling_method == 2:
+            continue
+
+        PROGRAM = False
+    return None
 
 
 PROGRAM = True
