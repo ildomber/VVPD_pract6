@@ -84,27 +84,29 @@ def make_matrix(rows_q, columns_q, data):
 
 def inputs():
     """Строит матрицу"""
-    while True:
+    global PROGRAM
+    while PROGRAM:
 
         rows_quantity, columns_quantity = matrix_size_input()
 
-        while True:
+        while PROGRAM:
 
             print("------------------------------------------------------"
                   "\nВЫБЕРИТЕ СПОСОБ ЗАПОЛНЕНИЯ МАССИВА:"
                   "\n0. Вручную"
                   "\n1. Автоматически"
-                  "\n2. Назад\n"
+                  "\n2. Назад"
+                  "\n3. Завершить программу\n"
                   "------------------------------------------------------")
             filling_method = input()
 
             try:
                 filling_method = int(filling_method)
-                if filling_method not in (0, 1, 2):
+                if filling_method not in (0, 1, 2, 3):
                     raise ValueError
                 break
             except ValueError:
-                print("ОШИБКА: Введите число от 0 до 2")
+                print("ОШИБКА: Введите число от 0 до 3")
 
         if filling_method == 0:
             datas = str(input("По порядку слева направо для каждой строки"
@@ -123,7 +125,11 @@ def inputs():
             print("Ваша автоматически сгенерированная"
                   f" матрица:\n{np.array(random_matrix)}")
             return random_matrix
-        continue
+
+        if filling_method == 2:
+            continue
+
+        PROGRAM = False
     return None
 
 
